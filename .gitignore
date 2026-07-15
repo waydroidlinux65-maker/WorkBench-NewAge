@@ -1,0 +1,13 @@
+# Build files
+build/
+
+# Qt generated files
+*.user
+*.autosave
+
+# Compiled binaries
+*.o
+*.obj
+*.so
+*.dll
+*.exe
