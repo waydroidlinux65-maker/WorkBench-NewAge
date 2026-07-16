@@ -2,108 +2,82 @@
 #include "WBTheme.hpp"
 
 #include <QPainter>
-#include <QFont>
+#include <QMouseEvent>
 
 
-WBDesktop::WBDesktop(QWidget *parent)
+
+WBDesktop::WBDesktop(
+    QWidget *parent
+)
     : QWidget(parent)
 {
-    setMinimumSize(1280, 720);
 
-    // Prevent unnecessary background clearing
+    setMinimumSize(
+        1280,
+        720
+    );
+
+
     setAutoFillBackground(false);
+
+
+
+    iconManager.addIcon(
+        WBIcon(
+            "System",
+            "../assets/icons/system.png",
+            QPoint(40,60)
+        )
+    );
+
 }
 
 
-void WBDesktop::paintEvent(QPaintEvent *event)
+
+void WBDesktop::paintEvent(
+    QPaintEvent *event
+)
 {
+
     Q_UNUSED(event);
+
 
     QPainter painter(this);
 
-    /*
-     * Desktop background
-     */
+
+
     painter.fillRect(
         rect(),
         WBTheme::desktopBackground()
     );
 
 
-    /*
-     * Top WorkBench style bar
-     */
-    const int barHeight = 24;
 
-    painter.fillRect(
-        0,
-        0,
-        width(),
-        barHeight,
-        WBTheme::desktopBar()
+    topBar.draw(
+        painter,
+        width()
     );
 
 
-    /*
-     * Bar border
-     */
-    painter.setPen(
-        WBTheme::border()
+
+    iconManager.draw(
+        painter
     );
 
-    painter.drawLine(
-        0,
-        barHeight,
-        width(),
-        barHeight
-    );
+}
 
 
-    /*
-     * Desktop title
-     */
-    painter.setPen(
-        WBTheme::text()
-    );
 
-    QFont titleFont;
+void WBDesktop::mousePressEvent(
+    QMouseEvent *event
+)
+{
 
-    titleFont.setPointSize(16);
-    titleFont.setBold(true);
-
-    painter.setFont(titleFont);
-
-
-    painter.drawText(
-        20,
-        80,
-        "WorkBench NewAge"
+    iconManager.selectAt(
+        event->position().toPoint()
     );
 
 
-    /*
-     * Version information
-     */
-    QFont infoFont;
+    update();
 
-    infoFont.setPointSize(10);
-
-    painter.setFont(infoFont);
-
-
-    painter.drawText(
-        20,
-        105,
-        "Desktop Shell v0.0.3"
-    );
-
-
-    /*
-     * Future:
-     *
-     * - Draw icons
-     * - Draw windows
-     * - Draw menus
-     * - Draw gadgets
-     */
 }
