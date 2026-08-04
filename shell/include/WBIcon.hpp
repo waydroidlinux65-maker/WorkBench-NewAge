@@ -19,7 +19,16 @@ public:
     );
 
 
-    void draw(QPainter &painter);
+    WBIcon(
+        QString name,
+        QString image,
+        QPoint position,
+        QString amigaPath,
+        bool isDirectory
+    );
+
+
+    void draw(QPainter &painter) const;
 
 
     bool contains(
@@ -35,15 +44,31 @@ public:
     bool isSelected() const;
 
 
+    QString iconName() const;
+
+
+    QPoint position() const;
+
+
+    QString amigaPath() const;
+
+
+    bool isDirectory() const;
+
+
 private:
 
     QString name;
 
     QPixmap pixmap;
 
-    QPoint position;
+    QPoint pos;
 
     bool selected = false;
+
+    QString amigaPathValue;
+
+    bool isDir = false;
 
 };
 

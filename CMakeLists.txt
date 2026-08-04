@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.16)
 
 project(
     WorkBenchNewAge
-    VERSION 0.0.4
+    VERSION 0.0.5
     LANGUAGES CXX
 )
 
@@ -36,10 +36,15 @@ set(WB_HEADERS
     shell/include/WBTheme.hpp
     shell/include/WBTopBar.hpp
     shell/include/WBSystemInfo.hpp
+    shell/include/WBFileManager.hpp
+    shell/include/WBPath.hpp
+    shell/include/WBDisk.hpp
     
 
     shell/include/WBIcon.hpp
     shell/include/WBIconManager.hpp
+    shell/include/WBWindow.hpp
+    shell/include/WBWindowManager.hpp
 
 )
 
@@ -48,10 +53,15 @@ set(WB_SOURCES
     shell/src/main.cpp
     shell/src/WBTopBar.cpp
     shell/src/WBSystemInfo.cpp
+    shell/src/WBFileManager.cpp
+    shell/src/WBPath.cpp
+    shell/src/WBDisk.cpp
 
     shell/src/WBDesktop.cpp
     shell/src/WBIcon.cpp
     shell/src/WBIconManager.cpp
+    shell/src/WBWindow.cpp
+    shell/src/WBWindowManager.cpp
 
 )
 

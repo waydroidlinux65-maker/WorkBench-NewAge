@@ -1,6 +1,23 @@
 #include "WBIconManager.hpp"
 
 
+bool WBIconManager::containsIcon(
+    const QPoint &position,
+    const QString &name
+) const
+{
+    for(const auto &icon : icons)
+    {
+        if(icon.iconName() == name && icon.contains(position))
+        {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+
 void WBIconManager::addIcon(
     WBIcon icon
 )

@@ -8,7 +8,7 @@
 WBTopBar::WBTopBar()
 {
     osName = "WorkBench NewAge.";
-    version = "Version 0.0.4.";
+    version = "Version 0.1.0 Alpha";
 }
 
 

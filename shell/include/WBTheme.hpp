@@ -10,14 +10,14 @@ public:
     // Classic Workbench style desktop blue
     static QColor desktopBackground()
     {
-        return QColor("#0055AA");
+        return QColor("#0055CC");
     }
 
 
     // Top bar / title strip
     static QColor desktopBar()
     {
-        return QColor("#AAAAAA");
+        return QColor("#C0C0C0");
     }
 
 
@@ -39,6 +39,37 @@ public:
     static QColor titleText()
     {
         return QColor("#000000");
+    }
+
+
+    // Workbench-style window chrome
+    static QColor windowFace()
+    {
+        return QColor("#D8D8D8");
+    }
+
+
+    static QColor windowInset()
+    {
+        return QColor("#FFFFFF");
+    }
+
+
+    static QColor windowShadow()
+    {
+        return QColor("#707070");
+    }
+
+
+    static QColor windowActiveTitle()
+    {
+        return QColor("#0000AA");
+    }
+
+
+    static QColor windowInactiveTitle()
+    {
+        return QColor("#808080");
     }
 };
 

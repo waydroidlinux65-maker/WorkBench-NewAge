@@ -1,5 +1,7 @@
 #include "WBIcon.hpp"
 
+#include "WBTheme.hpp"
+
 #include <QFont>
 
 
@@ -8,33 +10,47 @@ WBIcon::WBIcon(
     QString image,
     QPoint position
 )
+    : name(name), pos(position), amigaPathValue(""), isDir(false)
 {
-    this->name = name;
-    this->position = position;
-
     pixmap.load(image);
-
 
     if(pixmap.isNull())
     {
-        qWarning(
-            "Failed to load icon"
-        );
+        qWarning("Failed to load icon");
     }
 }
 
 
+
+WBIcon::WBIcon(
+    QString name,
+    QString image,
+    QPoint position,
+    QString amigaPath,
+    bool isDirectory
+)
+    : name(name), pos(position), amigaPathValue(amigaPath), isDir(isDirectory)
+{
+    pixmap.load(image);
+
+    if(pixmap.isNull())
+    {
+        qWarning("Failed to load icon");
+    }
+}
+
+
+
 void WBIcon::draw(
     QPainter &painter
-)
+) const
 {
-
     if(selected)
     {
         painter.fillRect(
             QRect(
-                position.x() - 6,
-                position.y() - 6,
+                pos.x() - 6,
+                pos.y() - 6,
                 pixmap.width() + 12,
                 pixmap.height() + 30
             ),
@@ -42,61 +58,69 @@ void WBIcon::draw(
         );
     }
 
-
-    painter.drawPixmap(
-        position,
-        pixmap
-    );
-
+    painter.drawPixmap(pos, pixmap);
 
     QFont font;
-
     font.setPointSize(9);
-
     painter.setFont(font);
 
-
-    painter.setPen(
-        Qt::white
-    );
-
+    painter.setPen(Qt::black);
 
     painter.drawText(
-        position.x(),
-        position.y() + pixmap.height() + 18,
+        pos.x(),
+        pos.y() + pixmap.height() + 18,
         name
     );
-
 }
+
 
 
 bool WBIcon::contains(
     const QPoint &mousePos
 ) const
 {
-
-    QRect area(
-        position,
-        pixmap.size()
-    );
-
-
-    return area.contains(
-        mousePos
-    );
-
+    QRect area(pos, pixmap.size());
+    return area.contains(mousePos);
 }
 
 
-void WBIcon::setSelected(
-    bool state
-)
+
+void WBIcon::setSelected(bool state)
 {
     selected = state;
 }
 
 
+
 bool WBIcon::isSelected() const
 {
     return selected;
+}
+
+
+
+QString WBIcon::iconName() const
+{
+    return name;
+}
+
+
+
+QPoint WBIcon::position() const
+{
+    return pos;
+}
+
+
+
+QString WBIcon::amigaPath() const
+{
+    return amigaPathValue;
+}
+
+
+
+bool WBIcon::isDirectory() const
+{
+    return isDir;
 }

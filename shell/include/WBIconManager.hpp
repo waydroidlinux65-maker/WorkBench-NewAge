@@ -27,6 +27,12 @@ public:
     );
 
 
+    bool containsIcon(
+        const QPoint &position,
+        const QString &name
+    ) const;
+
+
 private:
 
     std::vector<WBIcon> icons;
